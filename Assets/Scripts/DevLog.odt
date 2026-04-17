@@ -1,0 +1,158 @@
+# IsometricGameDevLog.txt
+
+=== ISOMETRIC ACTION GAME DEVELOPMENT LOG ===
+
+Date: 2025-03-05
+Time Spent: 2 hours
+Type: Project Setup
+
+Current Focus:
+- Created basic environment and character setup for isometric action game
+
+Technical Details:
+- Created a ground plane with mesh collider
+- Added debug grid texture to visualize movement space
+- Set up character with box collider and rigidbody
+- Implemented basic camera positioning for isometric view
+
+Next Steps:
+- Implement character movement system
+- Add basic animations
+
+=====================================
+
+Date: 2025-03-05
+Time Spent: 2 hours
+Type: Implementation
+
+Current Focus:
+- Implemented point-and-click movement system for character
+
+Technical Details:
+- Created PlayerController script with the following features:
+  * Right-click input detection using Physics.Raycast
+  * Target position tracking
+  * Smooth movement toward target using Rigidbody
+  * Character rotation to face movement direction
+  * Stopping distance parameter to prevent overshooting
+- Implemented camera follow script with zoom functionality
+
+Next Steps:
+- Implement roll/dodge mechanic
+- Create animation blend tree for smoother transitions
+
+=====================================
+
+Date: 2025-03-07
+Time Spent: 3 hours
+Type: Animation System
+
+Current Focus:
+- Created animation blend tree and implemented roll mechanism
+
+Technical Details:
+- Set up Animator with blend tree for movement:
+  * Idle animation at 0 velocity threshold
+  * Running animation at 1+ velocity threshold
+  * Smooth blending between states based on movement speed
+- Implemented roll mechanic with the following features:
+  * Triggered by spacebar
+  * Direction determined by current movement or mouse position
+  * Increased movement speed during roll (12f)
+  * Animation triggered via "roll" parameter
+  * Movement lock during roll animation
+
+Challenges Overcome:
+- Fixed issue with character getting stuck in roll animation
+- Implemented fixed duration approach (0.63s) that matches animation length
+
+Current Implementation:
+- Roll uses a trigger parameter in the Animator
+- Character faces roll direction before starting animation
+- Fixed duration wait ensures roll completes properly
+- Movement input is blocked during roll
+- Velocity is reset after roll completes
+
+Next Steps:
+- Add attack animations and combat system
+
+Notes:
+Consider adding cooldown for roll to prevent spam
+May need to adjust roll speed based on gameplay testing
+Plan for adding sound effects to movement and roll
+
+=====================================
+
+Date: 2025-03-07
+Time Spent: 3 hours
+Type: Implementation
+
+Current Focus:
+- Created basic combat system with light attack and enemy interaction
+
+Technical Details:
+- Implemented light attack (twin punch) with the following features:
+  * Triggered by left mouse button click
+  * Character faces cursor direction before attacking
+  * Added sound effect for punch animation
+  * Created attack hitbox using Physics.OverlapSphere
+- Added enemy with the following features:
+  * Created collider for hit detection
+  * Implemented hit response with knockback
+  * Added sound effect for enemy being hit
+  * Created damage system with animation trigger
+
+Challenges Overcome:
+- Synchronized attack animation with hit detection timing
+- Implemented proper knockback direction calculation
+- Created smooth transition between combat and movement states
+
+Next Steps:
+- Add material response to enemy when hit (visual feedback)
+- Implement detection zone for enemy to detect player
+- Add secondary attack (big punch) with different knockback, damage and sound effect
+
+Notes:
+Combat feels responsive but may need balancing
+Consider adding combo system in future updates
+
+=====================================
+
+Date: 2025-03-08
+Time Spent: 5 hours
+Type: Implementation
+
+Current Focus:
+- Enhanced enemy AI and combat mechanics
+
+Technical Details:
+- Implemented rectangular detection zone for enemy:
+  * Enemy detects player when they enter the zone
+  * Enemy rotates to face player when detected
+  * Added debug visualization for detection zone
+- Added secondary attack (big punch):
+  * Triggered by E key
+  * Different damage values and knockback forces
+  * Unique sound effects for big punch
+- Improved visual feedback:
+  * Created hit material that activates briefly when enemy is hit
+  * Added VFX effect that plays at the point of impact
+- Enhanced movement mechanics:
+  * Rolling is now allowed during attack animations
+  * Roll direction is always determined by cursor position
+  * Improved transition between combat and movement states
+
+Challenges Overcome:
+- Synchronized material swap timing with hit detection
+- Implemented proper VFX positioning at impact point
+- Balanced combat mechanics for different attack types
+
+Next Steps:
+- Add health system for player and enemies
+- Implement enemy attack patterns
+- New attack types
+
+Notes:
+Combat flow feels much smoother with roll during attack
+Visual feedback significantly improves combat feel
+Consider adding more enemy types with different behaviors
